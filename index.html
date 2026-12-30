@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DragonCash</title>
+<meta name="theme-color" content="#08070A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background art: brick wall, blurred graffiti, golden dragon emblem -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-wall"></div>
+
+  <svg class="bg-graffiti" viewBox="0 0 600 300" fill="none">
+    <path d="M20 240c60-90 90-160 130-150s30 120 80 110 60-120 110-100 40 130 100 120 80-90 140-60" stroke="#F5C451" stroke-width="9" stroke-linecap="round" opacity=".3"/>
+    <path d="M40 270c80-40 140-20 210-70s120-90 200-60 90 70 130 40" stroke="#FF4D2E" stroke-width="7" stroke-linecap="round" opacity=".26"/>
+    <path d="M0 120l70-40 20 60 60-70 30 80 70-60 20 70 80-50 30 60 70-40" stroke="#FFF0B8" stroke-width="4" stroke-linecap="round" opacity=".2"/>
+    <path d="M120 60c40 20 60 60 40 100M420 40c-30 30-30 80 0 110" stroke="#5FD08A" stroke-width="6" stroke-linecap="round" opacity=".16"/>
+  </svg>
+
+  <!-- blurred golden dragon artwork painted on the wall -->
+  <img class="bg-dragon" src="assets/logo-dragon-bg.webp" alt="" aria-hidden="true">
+
+  <div class="bg-glow"></div>
+  <div class="bg-grain"></div>
+</div>
+
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <!-- Logo: assets/logo-dragon.png is the gold dragon and Bitcoin coin artwork. The PNG has a black background, so .mark uses mix-blend-mode:screen to drop it out. -->
+      <img class="mark" src="assets/logo-dragon.png" alt="DragonCash" width="56" height="56">
+      <div>
+        <div class="word">Dragon<span>Cash</span></div>
+        <div class="tag">Asia, paid fast</div>
+      </div>
+    </div>
+    <div class="live"><i></i>Live</div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="screen on" id="s1">
+      <div class="hero">
+        <div class="eyebrow">Crypto to local money</div>
+        <h1>Cash out in<br><em>minutes.</em></h1>
+        <p class="sub">Any major coin. Cash or bank transfer across Asia. No account, no forms, no waiting.</p>
+      </div>
+
+      <div class="amount-box">
+        <span class="cur">$</span>
+        <input id="amount" type="number" inputmode="decimal" min="50" step="10" value="1500" placeholder="0" aria-label="Amount in USD">
+        <span class="unit">USD</span>
+      </div>
+      <div class="crypto-amount" id="cryptoAmount">You send 1,500.00 USDT</div>
+
+      <div class="assets" id="assets">
+        <button class="asset on" data-asset="USDT" type="button"><b>USDT</b><small>TRC20</small></button>
+        <button class="asset" data-asset="USDC" type="button"><b>USDC</b><small>ERC20</small></button>
+        <button class="asset" data-asset="BTC" type="button"><b>BTC</b><small>Bitcoin</small></button>
+        <button class="asset" data-asset="ETH" type="button"><b>ETH</b><small>Ethereum</small></button>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label class="label" for="country">Country</label>
+          <select id="country"></select>
+        </div>
+        <div class="field">
+          <label class="label" for="city">City</label>
+          <select id="city"></select>
+        </div>
+      </div>
+
+      <button class="btn" id="go" type="button">Get my quote</button>
+      <p class="hint">Takes 20 seconds</p>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="screen" id="s2">
+      <div class="eyebrow">Your quote</div>
+      <h1 class="sm">You get<br><em id="receive">$1,476.00</em></h1>
+      <p class="sub" id="receiveNote">in Manila, Philippines</p>
+
+      <div class="rows" id="rows"></div>
+
+      <div class="trust">
+        <div class="shield">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v6c0 4.4-3 7.6-7 8.8C8 20.6 5 17.4 5 13V7l7-4z" stroke="#F5C451" stroke-width="1.6"/><path d="M9 12.2l2.2 2.2L15.2 10" stroke="#F5C451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <b>Clean money, verified</b>
+          <small>Every payout is screened by Verdant, an independent risk desk. Clean history, no sanctions, no mixer exposure.</small>
+        </div>
+      </div>
+
+      <div class="payouts" id="payouts"></div>
+
+      <button class="btn" id="toFinal" type="button">Lock my quote</button>
+      <p class="hint">Next: free wallet AML check, no payment</p>
+    </section>
+
+    <!-- DONE -->
+    <section class="screen" id="s3">
+      <div class="done">
+        <div class="ring">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#F5C451" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h1 class="sm">You are in<br><em>good hands.</em></h1>
+        <p class="sub" style="margin:0 auto">Your quote is saved. One last step before payout: the wallet AML check.</p>
+        <div class="ref">Reference<b id="ref">DC-000000</b></div>
+        <div class="rows" id="finalRows"></div>
+
+        <div class="pickup" id="pickupCard">
+          <div class="pickup-head">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z" stroke="#F5C451" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" stroke="#F5C451" stroke-width="1.6"/></svg>
+            <b>Where you collect</b>
+            <span class="soon">Assigned after check</span>
+          </div>
+          <div class="pickup-city" id="pickupCity">Manila, Philippines</div>
+          <p class="pickup-note" id="pickupNote">Your collection point is in your city. The exact address is sent to you in Telegram as soon as your wallet passes the free AML check, usually within 2 minutes.</p>
+          <ul class="pickup-list">
+            <li>Bring your ID and the reference above</li>
+            <li>Cash is counted in front of you</li>
+            <li>No appointment needed, walk in during opening hours</li>
+          </ul>
+        </div>
+
+        <button class="btn" id="toAml" type="button">Continue to free AML check</button>
+        <button class="btn ghost" id="back" type="button">Change my quote</button>
+      </div>
+    </section>
+
+    <!-- AML -->
+    <section class="screen" id="s4">
+      <div class="eyebrow">Step 4 of 4</div>
+      <h1 class="sm">One last step:<br><em>screen your wallet.</em></h1>
+      <p class="sub">The AML check is free. You are not paying anything by continuing.</p>
+
+      <div class="aml-card">
+        <div class="aml-head">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v6c0 4.4-3 7.6-7 8.8C8 20.6 5 17.4 5 13V7l7-4z" stroke="#F5C451" stroke-width="1.6"/><path d="M9 12.2l2.2 2.2L15.2 10" stroke="#F5C451" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Wallet AML check</b>
+          <span class="free">Free</span>
+        </div>
+        <p>This step only locks your rate for this session. No payment is taken and no fee is charged for the check.</p>
+        <div class="lock" id="rateLock"></div>
+        <ul class="aml-list">
+          <li>Sanctions and watchlist exposure</li>
+          <li>Links to mixers, darknet or high-risk exchanges</li>
+          <li>Stolen funds, hacks and scam reports</li>
+          <li>Source of funds and transaction history</li>
+        </ul>
+        <p>This is done by Verdant, an independent risk desk. It takes about 2 minutes and costs you nothing. If your wallet is clean, your payout is released. If something looks off, you will be asked for a simple proof of funds.</p>
+      </div>
+
+      <div class="rows" id="amlSummary"></div>
+
+      <div class="pickup" id="pickupCard2">
+        <div class="pickup-head">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z" stroke="#F5C451" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" stroke="#F5C451" stroke-width="1.6"/></svg>
+          <b>Your collection point</b>
+          <span class="soon">Ready after check</span>
+        </div>
+        <div class="pickup-city" id="pickupCity2">Manila, Philippines</div>
+        <p class="pickup-note">You do not need to travel anywhere else. Your payout is released to a collection point in the city you picked, and the address is sent to you in Telegram the moment the check clears.</p>
+      </div>
+
+      <button class="btn" id="openVerdant" type="button">Run my free AML check on Verdant</button>
+      <p class="hint">Opens verdantrisk.com in a new tab</p>
+      <button class="btn ghost" id="backToQuote" type="button">Back to my quote</button>
+    </section>
+  </main>
+
+  <button class="support" id="support" type="button">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.4 8.4 0 01-8.5 8.5 8.6 8.6 0 01-3.9-.9L3 21l1.9-5.6A8.4 8.4 0 0112.5 3 8.4 8.4 0 0121 11.5z" stroke="#F5C451" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    Support
+  </button>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
